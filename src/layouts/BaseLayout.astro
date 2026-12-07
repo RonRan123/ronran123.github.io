@@ -9,8 +9,9 @@ import { cleanPath } from '../lib/url';
 interface Props {
   title?: string;
   description?: string;
-  /** Overrides the default OG image for a specific page. `null` omits the
-      image entirely, so shares show a compact title-only preview. */
+  /** Link-preview image for a page. Omitted or `null` means no image, so
+      shares (iMessage, Slack, etc.) show a compact title-only preview
+      rather than the headshot. */
   image?: string | null;
   /** 'article' for blog posts, 'website' otherwise. */
   type?: 'website' | 'article';
@@ -22,7 +23,7 @@ interface Props {
 const {
   title,
   description = SITE.description,
-  image = '/images/ronith-800.jpg',
+  image = null,
   type = 'website',
   publishedDate,
   contentGroup = 'page',
